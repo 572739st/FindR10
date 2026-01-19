@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R10 Interactive Guide</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    header {
+      background: #6a0dad;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+    }
+
+    .container {
+      max-width: 440px;
+      margin: 20px auto;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    /* Chat screen */
+    .chat-box {
+      background: #fff;
+      padding: 20px;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      text-align: center;
+      font-weight: bold;
+      background: #6a0dad;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .btn {
+      background: white;
+      border: 1px solid #6a0dad;
+      padding: 8px 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      align-self: center;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #6a0dad;
+      color: white;
+    }
+
+    /* Chatbot container centered */
+    #chatbotContainer {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin: 15px 0;
+      overflow: hidden;
+    }
+
+    #chatbotContainer > div {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* Map / 360° screen */
+    .view-box {
+      padding: 0;
+      text-align: center;
+    }
+
+    #map {
+      width: 100%;
+      height: 600px;
+      border-radius: 15px;
+      border: 1px solid #6a0dad;
+    }
+
+    .back-btn {
+      margin-top: 15px;
+      padding: 8px 20px;
+      background: #6a0dad;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #520a9e;
+    }
+
+    /* Language switcher */
+    footer {
+      background: #6a0dad;
+      padding: 10px;
+      text-align: center;
+      color: white;
+      font-size: 12px;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+
+    .lang-switch {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .lang-switch button {
+      background: white;
+      border: none;
+      border-radius: 15px;
+      margin: 0 5px;
+      padding: 5px 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .lang-switch button.active {
+      background: #6a0dad;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* Hide screens */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  R10 Interactive Guide
+</header>
+
+<div class="container">
+
+  <!-- Chat Assistant Screen -->
+  <div id="chatScreen" class="chat-box">
+    <div class="chat-header">R10 Assistant</div>
+
+    <!-- Chatbot container -->
+    <div id="chatbotContainer">
+      <!-- Start of ChatBot (www.chatbot.com) code -->
+      <script>
+        window.__ow = window.__ow || {};
+        window.__ow.organizationId = "d6d5d222-d285-4ec6-aca9-6a238d2f6113";
+        window.__ow.template_id = "9f69bf67-1e44-4a0f-a8d9-3c573a423bd9";
+        window.__ow.integration_name = "manual_settings";
+        window.__ow.product_name = "chatbot";   
+        ;(function(n,t,c){
+          function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}
+          var e={_q:[],_h:null,_v:"2.0",
+          on:function(){i(["on",c.call(arguments)])},
+          once:function(){i(["once",c.call(arguments)])},
+          off:function(){i(["off",c.call(arguments)])},
+          get:function(){if(!e._h)throw new Error("[OpenWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},
+          call:function(){i(["call",c.call(arguments)])},
+          init:function(){
+            var n=t.createElement("script");
+            n.async=!0,n.type="text/javascript";
+            n.src="https://cdn.openwidget.com/openwidget.js";
+            t.head.appendChild(n)
+          }};
+          !n.__ow.asyncInit&&e.init(),n.OpenWidget=n.OpenWidget||e
+        }(window,document,[].slice))
+      </script>
+      <noscript>
+        You need to <a href="https://www.chatbot.com/help/chat-widget/enable-javascript-in-your-browser/" rel="noopener nofollow">enable JavaScript</a> to use the AI chatbot powered by <a href="https://www.chatbot.com/" rel="noopener nofollow" target="_blank">ChatBot</a>
+      </noscript>
+      <!-- End of ChatBot code -->
+    </div>
+
+    <!-- Switch to 360° Map View -->
+    <button class="btn" id="toViewBtn">Bekijk 360° Map View</button>
+  </div>
+
+  <!-- 360° Map / Street View Screen -->
+  <div id="viewScreen" class="view-box hidden">
+    <div id="map"></div>
+    <button class="back-btn" id="backBtn">⬅ Terug naar Chat</button>
+  </div>
+
+</div>
+
+<footer>
+  <div class="lang-switch">
+    <button class="active">EN</button>
+    <button>NL</button>
+  </div>
+  Made by Team Boom, 2025 © Fontys
+</footer>
+
+<!-- Google Maps API -->
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY"></script>
+<script>
+  const chatScreen = document.getElementById("chatScreen");
+  const viewScreen = document.getElementById("viewScreen");
+  const toViewBtn = document.getElementById("toViewBtn");
+  const backBtn = document.getElementById("backBtn");
+
+  // Switch screens
+  toViewBtn.addEventListener("click", () => {
+    chatScreen.classList.add("hidden");
+    viewScreen.classList.remove("hidden");
+    initMap();
+  });
+
+  backBtn.addEventListener("click", () => {
+    viewScreen.classList.add("hidden");
+    chatScreen.classList.remove("hidden");
+  });
+
+  // Initialize Google Maps + Street View
+  function initMap() {
+    const fenwickCoords = { lat: 51.4467, lng: 5.4825 }; // Fontys ICT approximate coordinates
+    const map = new google.maps.Map(document.getElementById("map"), {
+      center: fenwickCoords,
+      zoom: 17,
+    });
+
+    const panorama = new google.maps.StreetViewPanorama(
+      document.getElementById("map"),
+      {
+        position: fenwickCoords,
+        pov: { heading: 165, pitch: 0 },
+        visible: true,
+      }
+    );
+
+    map.setStreetView(panorama);
+  }
+
+  // Language switcher
+  const langButtons = document.querySelectorAll(".lang-switch button");
+  langButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      langButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      // Add language switching logic here
+    });
+  });
+</script>
+
+</body>
+</html>
